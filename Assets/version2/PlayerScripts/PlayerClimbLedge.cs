@@ -6,20 +6,23 @@ public class PlayerClimbLedge : MonoBehaviour
 {
     [Header("Detection")]
     [SerializeField] private float wallCheckDistance = 0.9f;
-    [Tooltip("Záporná hodnota = detekce øímsy i když padáš a máš ji u nohou")]
     [SerializeField] private float minLedgeHeight = -0.85f;
     [SerializeField] private float maxLedgeHeight = 2.4f;
     [SerializeField] private float maxAngle = 25f;
     [SerializeField] private LayerMask whatIsLedge;
 
     [Header("Sprint Settings")]
-    [Tooltip("O kolik dál dosáhneš pøi sprintu (napø. 1.5 = o 50% dál)")]
     [SerializeField] private float sprintRangeMultiplier = 1.5f;
-    [Tooltip("O kolik vìtší je výstupní impuls pøi sprintu")]
     [SerializeField] private float sprintExitBoostMultiplier = 1.35f;
 
     [Header("Climb Motion")]
-    [SerializeField] private float climbDuration = 0.3f;
+    [SerializeField] private float climbSpeed = 7f;
+    [SerializeField] private float minClimbDuration = 0.2f;
+
+    [SerializeField] private float maxClimbDuration = 0.5f;
+
+
+
     [SerializeField] private float exitForwardBoost = 7f;
     [SerializeField] private AnimationCurve climbCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
@@ -128,7 +131,9 @@ public class PlayerClimbLedge : MonoBehaviour
 
         Vector3 startPos = transform.position;
         float elapsed = 0f;
-        float duration = wasSprinting ? climbDuration * 0.85f : climbDuration;
+        float distance = Vector3.Distance(startPos, targetPos);
+        float duration = Mathf.Clamp(distance / climbSpeed, minClimbDuration, maxClimbDuration);
+        if (wasSprinting) duration *= 0.85f;
 
         while (elapsed < duration)
         {

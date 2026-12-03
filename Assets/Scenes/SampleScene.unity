@@ -525,6 +525,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: blok (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4445646471905009241, guid: 0486e34c56cccd14bb39b4b033e80e78, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5027436280059108996, guid: 0486e34c56cccd14bb39b4b033e80e78, type: 3}
       propertyPath: m_LocalScale.x
       value: 6.5364
@@ -705,6 +709,10 @@ PrefabInstance:
     - target: {fileID: 4445646471905009241, guid: 0486e34c56cccd14bb39b4b033e80e78, type: 3}
       propertyPath: m_Name
       value: blok (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4445646471905009241, guid: 0486e34c56cccd14bb39b4b033e80e78, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5027436280059108996, guid: 0486e34c56cccd14bb39b4b033e80e78, type: 3}
       propertyPath: m_LocalScale.z
@@ -1209,6 +1217,10 @@ PrefabInstance:
     - target: {fileID: 2527372435545704311, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_Name
       value: blok (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2527372435545704311, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_LocalScale.x
@@ -2688,6 +2700,8 @@ MonoBehaviour:
   sprintAction: {fileID: 8802529670428260976, guid: 9bb7e0b92c9a7514aaa068f0c257e981, type: 3}
   crouchAction: {fileID: -6252357804301569532, guid: 9bb7e0b92c9a7514aaa068f0c257e981, type: 3}
   jumpAction: {fileID: -7501559794055078753, guid: 9bb7e0b92c9a7514aaa068f0c257e981, type: 3}
+  wallRunUpAction: {fileID: -3580120166450192571, guid: 9bb7e0b92c9a7514aaa068f0c257e981, type: 3}
+  wallRunDownAction: {fileID: -4760676805828863497, guid: 9bb7e0b92c9a7514aaa068f0c257e981, type: 3}
   cameraFov: 70
   cameraSprintFov: 90
   fovTransitionSpeed: 10
@@ -2723,6 +2737,8 @@ MonoBehaviour:
   wallRunRange: 0.8
   wallJumpUpForce: 8
   wallJumpSideForce: 6
+  wallRunUpSpeed: 2
+  wallRunDownSpeed: 2
   whatIsWall:
     serializedVersion: 2
     m_Bits: 8
@@ -2767,7 +2783,9 @@ MonoBehaviour:
     m_Bits: 8
   sprintRangeMultiplier: 1.5
   sprintExitBoostMultiplier: 1.35
-  climbDuration: 0.3
+  climbSpeed: 7
+  minClimbDuration: 0.2
+  maxClimbDuration: 0.6
   exitForwardBoost: 7
   climbCurve:
     serializedVersion: 2
