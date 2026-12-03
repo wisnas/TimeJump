@@ -39,6 +39,10 @@ public class PlayerMovement : MonoBehaviour
     public InputActionReference crouchAction;
     public InputActionReference jumpAction;
 
+    public InputActionReference wallRunUpAction;
+    public InputActionReference wallRunDownAction;
+
+
     [Header("Camera Settings")]
     [SerializeField] private float cameraFov = 70f;
     [SerializeField] private float cameraSprintFov = 85f;
@@ -102,6 +106,8 @@ public class PlayerMovement : MonoBehaviour
         if (sprintAction != null) sprintAction.action.Enable();
         if (crouchAction != null) crouchAction.action.Enable();
         if (jumpAction != null) jumpAction.action.Enable();
+        if (jumpAction != null) wallRunUpAction.action.Enable();
+        if (jumpAction != null) wallRunDownAction.action.Enable();
     }
 
     private void OnDisable()
@@ -110,6 +116,8 @@ public class PlayerMovement : MonoBehaviour
         if (sprintAction != null) sprintAction.action.Disable();
         if (crouchAction != null) crouchAction.action.Disable();
         if (jumpAction != null) jumpAction.action.Disable();
+        if (jumpAction != null) wallRunUpAction.action.Disable();
+        if (jumpAction != null) wallRunDownAction.action.Disable();
     }
 
     private void Update()

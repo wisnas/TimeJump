@@ -7,7 +7,14 @@ public class PlayerWallRun : MonoBehaviour
     [SerializeField] private float wallRunRange = 0.7f;
     [SerializeField] private float wallJumpUpForce = 8f;
     [SerializeField] private float wallJumpSideForce = 10f;
+    [SerializeField] private float wallRunUpSpeed = 10f;
+
+    [SerializeField] private float wallRunDownSpeed = 10f;
+
+
     [SerializeField] private LayerMask whatIsWall;
+
+
 
     private PlayerMovement pm;
     private RaycastHit wallHit;
@@ -61,6 +68,7 @@ public class PlayerWallRun : MonoBehaviour
 
     public void ApplyWallRunPhysics()
     {
+
         Vector3 wallNormal = wallHit.normal;
         Vector3 wallForward = Vector3.Cross(wallNormal, Vector3.up).normalized;
 
@@ -80,7 +88,14 @@ public class PlayerWallRun : MonoBehaviour
             stickVelocity = -wallNormal * (distDelta * 12f);
         }
 
-        float yVel = Mathf.Clamp(pm.Rb.linearVelocity.y, -1.5f, 0f);
+        bool upHeld = pm.wallRunUpAction != null && pm.wallRunUpAction.action.IsPressed();
+        bool downHeld = pm.wallRunDownAction != null && pm.wallRunDownAction.action.IsPressed();
+        float yVel;
+
+        if (upHeld && !downHeld) yVel = wallRunUpSpeed;
+        else if (downHeld && !upHeld) yVel = -wallRunDownSpeed;
+        else yVel = Mathf.Clamp(pm.Rb.linearVelocity.y, -1.5f, 0f);
+
 
         pm.Rb.linearVelocity = new Vector3(
             tangentVelocity.x + stickVelocity.x,
