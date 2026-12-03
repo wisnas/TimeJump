@@ -316,6 +316,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &145035905 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5027436280059108996, guid: 0486e34c56cccd14bb39b4b033e80e78, type: 3}
+  m_PrefabInstance: {fileID: 573847228}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -570,7 +575,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5027436280059108996, guid: 0486e34c56cccd14bb39b4b033e80e78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2010223721}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0486e34c56cccd14bb39b4b033e80e78, type: 3}
 --- !u!1 &630914655
@@ -1196,7 +1204,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 145035905}
     m_Modifications:
     - target: {fileID: 2527372435545704311, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_Name
@@ -1204,23 +1212,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.7497
+      value: 0.420675
       objectReference: {fileID: 0}
     - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_LocalScale.y
       value: 2.9794993
       objectReference: {fileID: 0}
     - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.16777961
+      objectReference: {fileID: 0}
+    - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.24
+      value: 2.8103297
       objectReference: {fileID: 0}
     - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.03
+      value: 0.5300002
       objectReference: {fileID: 0}
     - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.87
+      value: 1.5763583
       objectReference: {fileID: 0}
     - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1228,15 +1240,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2076,6 +2088,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
+--- !u!4 &2010223721 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4496110914680336805, guid: 970433d5b1df36745b78562df12bdbca, type: 3}
+  m_PrefabInstance: {fileID: 892948751}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2042319200
 GameObject:
   m_ObjectHideFlags: 0
@@ -2630,6 +2647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
   sensitivity: 1
+  controllerSensitivity: 30
   orientation: {fileID: 5470496918365551730}
   cameraHolder: {fileID: 7668879610063259578}
   playerWallRun: {fileID: 8393800162016537479}
@@ -2651,6 +2669,7 @@ MonoBehaviour:
   walkSpeed: 6
   sprintSpeed: 8
   groundDrag: 6
+  airDrag: 0
   groundDeceleration: 10
   orientation: {fileID: 5470496918365551730}
   playerCamera: {fileID: 7599010130871281398}
@@ -2849,7 +2868,6 @@ SceneRoots:
   - {fileID: 876284602}
   - {fileID: 815343190}
   - {fileID: 745801254}
-  - {fileID: 892948751}
   - {fileID: 5981514437058900575}
   - {fileID: 543875236}
   - {fileID: 1803911177}

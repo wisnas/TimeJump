@@ -4,8 +4,13 @@ using UnityEngine.InputSystem;
 public class PlayerCamera : MonoBehaviour
 {
     [SerializeField] private float sensitivity = 1f;
+
+    [SerializeField] private float controllerSensitivity = 30f;
+
     [SerializeField] private Transform orientation;
     [SerializeField] private Transform cameraHolder;
+
+    private float activeSens;
 
     [Header("Wallrun Tilt")]
     [SerializeField] private PlayerWallRun playerWallRun;
@@ -46,8 +51,21 @@ public class PlayerCamera : MonoBehaviour
 
         Vector2 lookInput = lookAction.action.ReadValue<Vector2>();
 
-        float mouseX = lookInput.x * sensitivity * 0.05f;
-        float mouseY = lookInput.y * sensitivity * 0.05f;
+
+        InputControl activeControl = lookAction.action.activeControl;
+
+        if (activeControl != null)
+        {
+            bool isGamepad = activeControl.device is Gamepad;
+
+            activeSens = isGamepad
+                ? controllerSensitivity * 0.05f
+                : sensitivity * 0.05f;
+        }
+
+        float mouseX = lookInput.x * activeSens;
+        float mouseY = lookInput.y * activeSens;
+
 
         yRotation += mouseX;
         xRotation -= mouseY;

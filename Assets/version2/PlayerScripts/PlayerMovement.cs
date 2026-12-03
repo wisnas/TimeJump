@@ -8,6 +8,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float walkSpeed = 6f;
     [SerializeField] private float sprintSpeed = 14f;
     [SerializeField] private float groundDrag = 6f;
+
+    [SerializeField] private float airDrag = 0.1f;
     [SerializeField] private float groundDeceleration = 10f;
 
     [Header("References")]
@@ -188,7 +190,7 @@ public class PlayerMovement : MonoBehaviour
         {
             SetState(PlayerState.air);
             if (SlideModule != null) SlideModule.ResetScale();
-            Rb.linearDamping = 0.1f;
+            Rb.linearDamping = airDrag;
             return;
         }
 
@@ -378,6 +380,8 @@ public class PlayerMovement : MonoBehaviour
         if (IsGrounded)
         {
             Rb.linearVelocity = new Vector3(Rb.linearVelocity.x, 0f, Rb.linearVelocity.z);
+            Rb.linearDamping = airDrag;
+            IsGrounded = false;
             Rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
 
             if (SlideModule != null) SlideModule.ResetScale();

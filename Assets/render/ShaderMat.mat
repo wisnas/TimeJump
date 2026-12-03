@@ -44,8 +44,8 @@ Material:
     - _Brightness: 0
     - _Contrast: 0
     - _OriginalSaturation: 1
-    - _PaletteBlend: 0.9
-    - _PaletteSaturation: 0.7
+    - _PaletteBlend: 0.7
+    - _PaletteSaturation: 1
     - _PixelSize: 3
     - _Saturation: 1
     - _Steps: 8
